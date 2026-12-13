@@ -124,6 +124,24 @@ a successful run should show:
 
 See [API & metadata](/api-reference) for manual recording, filters, and shared fixtures.
 
+### Identify an external browser in the report
+
+The run environment describes where the test runner executes. If your `browser`
+fixture connects to an externally managed Chromium instance, such as a
+[Cloudbrowser virtual browser](https://cloudbrowser.tv/virtual-browser), name the
+renderer explicitly so that a local runner's report distinguishes local and hosted
+browser results.
+
+```ts
+// tests/report-usage.spec.ts (inside the test callback, with the browser fixture)
+await meta({owner: 'quality', renderer: 'external-chromium', browserVersion: browser.version()});
+```
+
+Open the test in **Tests** to check these values under **Test details**. If you
+compare renderers in one report, give the cases distinct test titles. In reporter
+0.1.3, cases with the same file and title can be grouped across Playwright projects.
+Keep the connection URL and credentials out of report metadata.
+
 ## 5. Investigate a real failure
 
 1. Reproduce the failure without changing or weakening the assertion.
